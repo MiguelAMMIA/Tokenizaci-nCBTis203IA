@@ -1,0 +1,435 @@
+/* =========================================
+VARIABLES Y ESTILOS BASE (ESTILO NEÓN)
+   ========================================= */
+:root {
+    --bg-dark: #07090f;
+    --bg-surface: #0e1320;
+    --bg-card: #12192b;
+    --text-main: #eef2ff;
+    --text-muted: #9aa5c4;
+
+    --neon-cyan: #00f0ff;
+    --neon-magenta: #ff2a85;
+    --neon-purple: #9d4edd;
+    --neon-amber: #ffb703; /* Toque cempasúchil */
+
+    --border-subtle: rgba(0, 240, 255, 0.22);
+    --glow-cyan: 0 0 10px rgba(0, 240, 255, 0.45), 0 0 24px rgba(0, 240, 255, 0.18);
+    --glow-magenta: 0 0 10px rgba(255, 42, 133, 0.45), 0 0 24px rgba(255, 42, 133, 0.18);
+    --glow-amber: 0 0 10px rgba(255, 183, 3, 0.45), 0 0 20px rgba(255, 183, 3, 0.16);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background-color: var(--bg-dark);
+    background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 240, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(255, 42, 133, 0.08), transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(157, 78, 221, 0.08), transparent 40%);
+    color: var(--text-main);
+    line-height: 1.65;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+code {
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    background: rgba(0, 240, 255, 0.1);
+    color: var(--neon-cyan);
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    font-size: 0.92em;
+}
+
+/* =========================================
+ENCABEZADO PRINCIPAL
+   ========================================= */
+header {
+    position: relative;
+    background-image: 
+        linear-gradient(to bottom, rgba(7, 9, 15, 0.4), rgba(7, 9, 15, 0.85)), 
+        url('ia-header.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.35);
+    box-shadow: 0 4px 30px rgba(0, 240, 255, 0.12);
+    padding: 5rem 0; /* Un poco más de espacio para lucir el fondo */
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Desenfoque de movimiento o brillo sutil (opcional para dar profundidad) */
+header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 20%, rgba(7, 9, 15, 0.6) 80%);
+    pointer-events: none;
+}
+
+/* Asegurar que el contenido se vea por encima del fondo */
+header .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================
+NAVEGACIÓN STICKY CON EFECTO NEÓN
+   ========================================= */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(7, 9, 15, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 42, 133, 0.28);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.25rem;
+    padding: 0.85rem 1rem;
+}
+
+nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    transition: all 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--neon-cyan);
+    background: rgba(0, 240, 255, 0.08);
+    box-shadow: var(--glow-cyan);
+}
+
+/* =========================================
+SECCIONES PRINCIPALES
+   ========================================= */
+main {
+    padding: 2.5rem 0 3.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+}
+
+section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+}
+
+section:hover {
+    border-color: rgba(0, 240, 255, 0.55);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), var(--glow-cyan);
+}
+
+section h2 {
+    font-size: 1.45rem;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.35);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+section p {
+    color: var(--text-main);
+    margin-bottom: 1rem;
+}
+
+section ul {
+    margin-left: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+section li {
+    color: var(--text-muted);
+}
+
+section li strong {
+    color: var(--text-main);
+}
+
+/* =========================================
+TARJETAS DE MÉTODOS Y ETIQUETAS (TAGS)
+   ========================================= */
+.method-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(157, 78, 221, 0.35);
+    border-left: 4px solid var(--neon-magenta);
+    border-radius: 10px;
+    padding: 1.15rem 1.3rem;
+    margin-top: 1rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.method-card:hover {
+    transform: translateX(4px);
+    border-color: var(--neon-magenta);
+    box-shadow: var(--glow-magenta);
+}
+
+.method-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+    color: #ffffff;
+}
+
+.method-card p {
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+}
+
+.tag {
+    font-family: 'Cascadia Code', Consolas, monospace;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+}
+
+.tag-cultural {
+    color: var(--neon-amber);
+    background: rgba(255, 183, 3, 0.12);
+    border: 1px solid var(--neon-amber);
+    box-shadow: 0 0 10px rgba(255, 183, 3, 0.35);
+}
+
+.tag-palabra {
+    color: var(--neon-cyan);
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid var(--neon-cyan);
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.tag-puntuacion {
+    color: var(--neon-magenta);
+    background: rgba(255, 42, 133, 0.12);
+    border: 1px solid var(--neon-magenta);
+    box-shadow: 0 0 10px rgba(255, 42, 133, 0.3);
+}
+
+.tag-numero {
+    color: #c77dff;
+    background: rgba(157, 78, 221, 0.15);
+    border: 1px solid #c77dff;
+    box-shadow: 0 0 10px rgba(157, 78, 221, 0.35);
+}
+
+/* =========================================
+FÓRMULA Y TABLA DE BENCHMARK IPEC
+   ========================================= */
+.formula-box {
+    background: rgba(0, 240, 255, 0.05);
+    border: 1px dashed rgba(0, 240, 255, 0.45);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin: 1.2rem 0 1.5rem;
+}
+
+.formula-box p {
+    margin-bottom: 0.4rem;
+    color: var(--neon-cyan);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 240, 255, 0.25);
+}
+
+th, td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+thead {
+    background: rgba(0, 240, 255, 0.12);
+}
+
+th {
+    color: var(--neon-cyan);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.highlight-row {
+    background: rgba(255, 183, 3, 0.08);
+    border-left: 3px solid var(--neon-amber);
+}
+
+.highlight-row td {
+    color: #ffffff;
+    text-shadow: 0 0 8px rgba(255, 183, 3, 0.25);
+}
+
+/* =========================================
+DEMOSTRACIÓN INTERACTIVA
+   ========================================= */
+.demo-box {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.demo-box label {
+    font-weight: 600;
+    color: var(--neon-cyan);
+}
+
+textarea {
+    width: 100%;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    border: 1px solid rgba(0, 240, 255, 0.35);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    resize: vertical;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+button#btn-tokenize {
+    align-self: flex-start;
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 2px solid var(--neon-cyan);
+    border-radius: 8px;
+    padding: 0.7rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--glow-cyan);
+    transition: all 0.25s ease;
+}
+
+button#btn-tokenize:hover {
+    background: var(--neon-cyan);
+    color: var(--bg-dark);
+    box-shadow: 0 0 18px var(--neon-cyan), 0 0 36px rgba(0, 240, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.demo-results {
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.demo-results h3 {
+    font-size: 1.05rem;
+    color: var(--neon-magenta);
+    text-shadow: var(--glow-magenta);
+    margin-bottom: 0.8rem;
+}
+
+.tokens-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    min-height: 46px;
+    background: var(--bg-dark);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 42, 133, 0.25);
+}
+
+.placeholder-text {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* =========================================
+PIE DE PÁGINA
+   ========================================= */
+footer {
+    background: var(--bg-surface);
+    border-top: 1px solid rgba(157, 78, 221, 0.35);
+    padding: 1.8rem 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+footer p + p {
+    margin-top: 0.4rem;
+}
+
+/* =========================================
+RESPONSIVE
+   ========================================= */
+@media (max-width: 640px) {
+    section {
+        padding: 1.35rem;
+    }
+
+    th, td {
+        padding: 0.65rem;
+        font-size: 0.88rem;
+    }
+
+    button#btn-tokenize {
+        width: 100%;
+        text-align: center;
+    }
+}
